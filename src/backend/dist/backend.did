@@ -1,0 +1,95 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type ExternalBlob = blob;
+type CarInput = 
+ record {
+   category: text;
+   description: text;
+   model: text;
+   name: text;
+   photo: ExternalBlob;
+   pricePerDay: float64;
+   year: nat;
+ };
+type CarId = nat;
+type Car = 
+ record {
+   category: text;
+   description: text;
+   id: CarId;
+   isAvailable: bool;
+   model: text;
+   name: text;
+   photo: ExternalBlob;
+   pricePerDay: float64;
+   year: nat;
+ };
+type BookingStatus = 
+ variant {
+   cancelled;
+   confirmed;
+   pending;
+ };
+type BookingInput = 
+ record {
+   carId: CarId;
+   endDate: Timestamp;
+   startDate: Timestamp;
+ };
+type BookingId = nat;
+type Booking = 
+ record {
+   carId: CarId;
+   createdAt: Timestamp;
+   customerId: principal;
+   endDate: Timestamp;
+   id: BookingId;
+   startDate: Timestamp;
+   status: BookingStatus;
+   totalPrice: float64;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addCar: (input: CarInput) -> (Car);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  cancelBooking: (id: BookingId) -> ();
+  createBooking: (input: BookingInput) -> (Booking);
+  deleteCar: (id: CarId) -> ();
+  getAllBookings: () -> (vec Booking) query;
+  getAvailableCars: () -> (vec Car) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCar: (id: CarId) -> (opt Car) query;
+  getCars: () -> (vec Car) query;
+  getMyBookings: () -> (vec Booking) query;
+  isCallerAdmin: () -> (bool) query;
+  setCarAvailability: (id: CarId, isAvailable: bool) -> ();
+  updateBookingStatus: (id: BookingId, status: BookingStatus) -> ();
+  updateCar: (id: CarId, input: CarInput) -> (Car);
+}

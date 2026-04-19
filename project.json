@@ -1,0 +1,20 @@
+{
+  "overview": "A car rental marketplace where customers browse available cars like products in a shopping list, book them with date selection, and see rented cars marked with a \"Not Available\" overlay. The business owner has a protected admin panel to manage the car fleet.",
+  "features": [
+    "Product-style car listing grid with photos, names, prices, and availability",
+    "'Not Available' photo overlay when a car is rented",
+    "Car detail page with booking form and date selection",
+    "Admin panel protected to zueskk2@gmail.com for adding and managing cars",
+    "Car photo upload and storage",
+    "Customer booking history"
+  ],
+  "category": "business",
+  "tags": [
+    "car-rental",
+    "marketplace",
+    "booking",
+    "admin-panel",
+    "fleet-management"
+  ],
+  "last_updated": "2026-04-19T17:29:31.706Z"
+}

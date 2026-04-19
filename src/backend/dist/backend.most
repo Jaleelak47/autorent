@@ -1,0 +1,66 @@
+// Version: 1.0.0
+type BookingId__572944220 = Nat;
+type BookingId__961050340 = BookingId__572944220;
+type BookingStatus__163169124 = {#cancelled; #confirmed; #pending};
+type Booking__230428060 =
+  {
+    carId : CarId__278268019;
+    createdAt : Timestamp__291316897;
+    customerId : Principal;
+    endDate : Timestamp__291316897;
+    id : BookingId__961050340;
+    startDate : Timestamp__291316897;
+    status : BookingStatus__163169124;
+    totalPrice : Float
+  };
+type CarId__278268019 = CarId__666046529;
+type CarId__666046529 = Nat;
+type Car__805939163 =
+  {
+    category : Text;
+    description : Text;
+    id : CarId__278268019;
+    isAvailable : Bool;
+    model : Text;
+    name : Text;
+    photo : ExternalBlob__246066408;
+    pricePerDay : Float;
+    year : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__246066408 = Blob;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Timestamp__291316897 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Booking__230428060]];
+      var elementIndex : Nat__490723111
+    };
+  stable cars :
+    {
+      var root : Node__46230540<CarId__278268019, Car__805939163>;
+      var size : Nat__490723111
+    };
+  stable var nextBookingId : Nat;
+  stable var nextCarId : Nat
+};
